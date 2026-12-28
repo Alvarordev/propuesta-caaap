@@ -8,6 +8,7 @@ Propuesta para un sistema de gestión, monitoreo, reporte y verificación (MRV) 
 |---|---|
 | [`prototipo/`](prototipo/) | Mockup navegable (Vite, JavaScript sin framework). Banco de ideas, proyectos, timeline, calendario, verificación, reportes, mapa, asistente IA, actores y auditoría. |
 | [`propuesta/`](propuesta/) | Landing narrativa de la propuesta (HTML/CSS/JS estático) con capturas y videos del prototipo. |
+| [`documento/`](documento/) | Propuesta técnica en PDF ([`propuesta-caaap.pdf`](documento/propuesta-caaap.pdf)) con diagramas Mermaid, generada desde `propuesta.html`. |
 
 Los datos del prototipo son de ejemplo.
 
@@ -39,6 +40,14 @@ Regenerar capturas y videos de la landing (con el prototipo corriendo en el puer
 ```bash
 cd prototipo
 node scripts/capture.mjs http://localhost:5174
+```
+
+Regenerar el PDF:
+
+```bash
+cd documento
+npm install
+npm run pdf
 ```
 
 ## Créditos

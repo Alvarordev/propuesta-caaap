@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Propuesta técnica · Sistema de gestión y MRV de proyectos · CAAAP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="print.css" />
+  </head>
+  <body>
+    <!-- ================= PORTADA ================= -->
+    <section class="cover">
+      <div class="cv-top">Propuesta técnica · Diciembre 2026</div>
+      <div class="cv-main">
+        <p class="cv-for">Para el Centro Amazónico de Antropología y Aplicación Práctica</p>
+        <h1>Sistema de gestión, monitoreo, reporte y verificación de proyectos</h1>
+        <p class="cv-sub">De la idea comunitaria al informe verificado: un solo sistema para priorizar ideas, ejecutar proyectos medibles, verificar cada avance con evidencia y responder a los financiadores.</p>
+      </div>
+      <div class="cv-shot"><img src="../propuesta/assets/shots/ideas-board.jpg" alt="" /></div>
+    </section>
+
+    <!-- ================= ÍNDICE ================= -->
+    <section class="page toc">
+      <h2 class="h-sec">Contenido</h2>
+      <ol class="toc-list">
+        <li><a href="#s1">Resumen ejecutivo</a></li>
+        <li><a href="#s2">Cómo funciona el sistema</a></li>
+        <li><a href="#s3">Banco de ideas</a></li>
+        <li><a href="#s4">Proyectos, marco lógico e indicadores</a></li>
+        <li><a href="#s5">Seguimiento y verificación (MRV)</a></li>
+        <li><a href="#s6">Planificación: timeline y calendario</a></li>
+        <li><a href="#s7">Reportes</a></li>
+        <li><a href="#s8">Mapa de intervención y galería</a></li>
+        <li><a href="#s9">Asistente de IA con RAG y permisos por rol</a></li>
+        <li><a href="#s10">Actores aliados</a></li>
+        <li><a href="#s11">Auditoría</a></li>
+        <li><a href="#s12">Roles y permisos</a></li>
+        <li><a href="#s13">Arquitectura técnica y modelo de datos</a></li>
+        <li><a href="#s14">Requisitos no funcionales</a></li>
+        <li><a href="#s15">Plan de trabajo de tres meses</a></li>
+        <li><a href="#s16">Indicadores de éxito, riesgos y segunda etapa</a></li>
+      </ol>
+    </section>
+
+    <!-- ================= 1. RESUMEN ================= -->
+    <section class="page" id="s1">
+      <h2 class="h-sec"><span>1</span>Resumen ejecutivo</h2>
+      <p class="lead">Proponemos un sistema web y móvil que reúne en un solo lugar todo el ciclo de los proyectos comunitarios: desde que una comunidad o un técnico propone una idea hasta que el avance verificado aparece en el informe del financiador.</p>
+      <p>Hoy la información de los proyectos suele vivir en hojas de cálculo, carpetas compartidas y correos. Cada informe obliga a reunir datos de varias fuentes, comprobar cifras a mano y rehacer tablas según el formato de cada financiador. El sistema propuesto cambia ese flujo: los datos se registran una vez, en el lugar donde ocurren, se verifican con evidencia y alimentan automáticamente los tableros, la matriz de indicadores, el informe narrativo y el mapa.</p>
+      <h3 class="h-sub">Cinco pilares</h3>
+      <div class="pillars">
+        <div><b>Banco de ideas con priorización</b><span>Un tablero por etapas y un puntaje con criterios ponderados y editables decide qué ideas avanzan.</span></div>
+        <div><b>Proyectos medibles</b><span>Marco lógico, indicadores con línea base y meta, y un árbol de actividades con pesos que calcula el avance real.</span></div>
+        <div><b>MRV con verificación en dos niveles</b><span>El técnico registra en campo con evidencia; Coordinación verifica. Solo lo verificado suma.</span></div>
+        <div><b>Reportes y territorio</b><span>Tablero de cartera, matriz de seguimiento de indicadores, informe narrativo por financiador y mapa con galería.</span></div>
+        <div><b>Asistente de IA con permisos</b><span>Responde en castellano con datos del sistema, cita la fuente y no entrega lo que el rol no puede ver.</span></div>
+      </div>
+      <p class="note">Transversal a todo: una auditoría inalterable de cada cambio y una base de datos preparada para integrar la ejecución presupuestaria en una segunda etapa.</p>
+      <h3 class="h-sub">Qué se entrega en tres meses</h3>
+      <table class="tbl">
+        <thead><tr><th>Mes</th><th>Entregables principales</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Talleres de validación, usuarios y roles, territorios, auditoría y banco de ideas completo.</td></tr>
+          <tr><td>2</td><td>Proyectos con marco lógico e indicadores, árbol de actividades, registro de avances con evidencias y verificación.</td></tr>
+          <tr><td>3</td><td>Reportes, mapa y galería, asistente de IA, piloto con dos o tres proyectos reales y capacitación.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= 2. CÓMO FUNCIONA ================= -->
+    <section class="page" id="s2">
+      <h2 class="h-sec"><span>2</span>Cómo funciona el sistema</h2>
+      <p class="lead">El sistema sigue el ciclo de vida de una intervención. Cada etapa deja datos que la siguiente usa, y lo aprendido en los reportes vuelve al banco de ideas.</p>
+      <figure class="dg">
+        <p class="dg-h">Fase de idea</p>
+        <pre class="mermaid">
+flowchart LR
+  A([Comunidad o técnico<br/>propone una idea]) --> B[Banco de ideas<br/>registrada]
+  B --> C{Evaluación<br/>ponderada}
+  C -- "puntaje ≥ 70" --> D[Priorizada]
+  C -- "no viable" --> X[(Archivada o<br/>rechazada)]
+  D --> E[Formulación<br/>marco lógico]
+  classDef hot fill:#fdeee2,stroke:#ea7a26,color:#0e1b33
+  class D hot
+        </pre>
+        <p class="dg-h">Fase de proyecto</p>
+        <pre class="mermaid">
+flowchart LR
+  F[Proyecto<br/>aprobado] --> G[Ejecución<br/>actividades y avances]
+  G --> H{Verificación de<br/>Coordinación}
+  H -- "observado" --> G
+  H -- "verificado" --> I[MRV<br/>avance e indicadores]
+  I --> J[Reportes, mapa<br/>y asistente IA]
+  classDef ok fill:#e3f4ee,stroke:#1f8a6e,color:#0e1b33
+  class I ok
+        </pre>
+        <figcaption>Figura 1. Ciclo completo de una intervención. Una idea formulada se aprueba como proyecto; lo aprendido en los reportes vuelve al banco de ideas como nuevas ideas.</figcaption>
+      </figure>
+      <h3 class="h-sub">Módulos y cómo se relacionan</h3>
+      <figure class="dg">
+        <pre class="mermaid">
+flowchart TB
+  subgraph Gestion["Gestión"]
+    BI[Banco de ideas] --> PR[Proyectos y<br/>marco lógico]
+    PR --> IN[Indicadores<br/>y metas]
+    PR --> AC[Actividades<br/>y avances]
+  end
+  subgraph MRV["Monitoreo y verificación"]
+    AC --> VE[Verificación<br/>en dos niveles]
+    VE --> CA[Cálculo de avance<br/>e indicadores]
+  end
+  subgraph Uso["Análisis y uso"]
+    CA --> RE[Reportes]
+    CA --> MA[Mapa y galería]
+    CA --> IA[Asistente IA]
+  end
+  AT[Actores aliados] --- PR
+  AT --- BI
+  AU[(Auditoría)] -.-> BI & PR & VE & IA
+        </pre>
+        <figcaption>Figura 2. Los nueve módulos comparten una sola base de datos; la auditoría registra lo que ocurre en todos.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= 3. BANCO DE IDEAS ================= -->
+    <section class="page" id="s3">
+      <h2 class="h-sec"><span>3</span>Banco de ideas</h2>
+      <p class="lead">Todas las ideas de intervención viven en un tablero por etapas. Las reglas para avanzar son explícitas y el puntaje de priorización se puede explicar a cualquier persona.</p>
+      <figure class="shot"><img src="../propuesta/assets/shots/ideas-board.jpg" alt="" /><figcaption>Tablero del banco de ideas. Las ideas archivadas y rechazadas viven en una vista aparte, con su motivo.</figcaption></figure>
+      <h3 class="h-sub">Qué contiene una idea</h3>
+      <p>Nombre, comunidad u organización proponente, territorio, problema o necesidad, población beneficiaria, objetivos preliminares, tipo de intervención, alianzas potenciales, estimación de recursos, prioridad y estado. Solo el nombre es obligatorio para registrarla; el sistema indica qué campos faltan para pasar a evaluación.</p>
+      <div class="two">
+        <figure class="shot"><img src="../propuesta/assets/shots/ideas-new.jpg" alt="" /><figcaption>Registro de una nueva idea.</figcaption></figure>
+        <figure class="shot"><img src="../propuesta/assets/shots/ideas-drawer.jpg" alt="" /><figcaption>Ficha de una idea priorizada con su puntaje.</figcaption></figure>
+      </div>
+    </section>
+    <section class="page">
+      <h3 class="h-sub">Estados y reglas de paso</h3>
+      <figure class="dg">
+        <pre class="mermaid">
+stateDiagram-v2
+  direction TB
+  state "En evaluación" as Ev
+  state "En formulación" as Fo
+  state "Convertida en proyecto" as Co
+  [*] --> Registrada
+  Registrada --> Ev: campos mínimos completos
+  Ev --> Priorizada: 2 o más evaluaciones y puntaje ≥ 70
+  Priorizada --> Fo: Coordinación inicia la formulación
+  Fo --> Co: checklist 6/6 y aprobación
+  Ev --> Archivada: con motivo
+  Ev --> Rechazada: con motivo
+  Archivada --> Registrada: reactivar
+  Co --> [*]
+        </pre>
+        <figcaption>Figura 3. Una idea avanza una etapa a la vez; cada paso exige una condición y queda en la auditoría.</figcaption>
+      </figure>
+      <h3 class="h-sub">Puntaje de priorización</h3>
+      <p>Cada evaluador califica seis criterios de 1 a 5. El puntaje de la idea es el promedio de los evaluadores, convertido a una escala de 100 con los pesos de cada criterio. Coordinación puede editar los pesos y el umbral.</p>
+      <table class="tbl">
+        <thead><tr><th>Criterio</th><th class="r">Peso</th><th>Qué se evalúa</th></tr></thead>
+        <tbody>
+          <tr><td>Alineamiento estratégico</td><td class="r">25 %</td><td>Coherencia con los objetivos y líneas de acción institucionales.</td></tr>
+          <tr><td>Urgencia del problema</td><td class="r">20 %</td><td>Gravedad y temporalidad de la necesidad.</td></tr>
+          <tr><td>Población beneficiaria</td><td class="r">15 %</td><td>Número de personas y nivel de vulnerabilidad.</td></tr>
+          <tr><td>Viabilidad técnica y territorial</td><td class="r">15 %</td><td>Acceso, capacidades y condiciones de ejecución.</td></tr>
+          <tr><td>Respaldo comunitario</td><td class="r">15 %</td><td>Acuerdos de asamblea, liderazgo y contrapartida.</td></tr>
+          <tr><td>Probabilidad de financiamiento</td><td class="r">10 %</td><td>Interés de financiadores y alianzas potenciales.</td></tr>
+        </tbody>
+      </table>
+      <p class="formula">Puntaje = promedio de evaluadores de Σ (peso × nota / 5). Umbral para priorizar: 70 puntos.</p>
+      <h3 class="h-sub">Idea frente a proyecto</h3>
+      <table class="tbl">
+        <thead><tr><th></th><th>Idea</th><th>Proyecto</th></tr></thead>
+        <tbody>
+          <tr><td>Propósito</td><td>Decidir si vale la pena intervenir</td><td>Ejecutar y rendir cuentas</td></tr>
+          <tr><td>Contenido</td><td>Problema, población, territorio, alianzas</td><td>Marco lógico, indicadores, actividades, equipo, financiador</td></tr>
+          <tr><td>Estados</td><td>Registrada a convertida</td><td>Formulación, aprobado, en ejecución, en cierre, cerrado</td></tr>
+          <tr><td>Después de aprobada</td><td>Queda viva, enlazada como origen y con su historial</td><td>Se crea a partir de la idea, con un código propio</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= 4. PROYECTOS ================= -->
+    <section class="page" id="s4">
+      <h2 class="h-sec"><span>4</span>Proyectos, marco lógico e indicadores</h2>
+      <p class="lead">Un proyecto reúne en una página todo lo que importa: fechas, responsables, financiador, territorio, resumen, marco lógico, indicadores, actividades, adjuntos e historial.</p>
+      <figure class="shot"><img src="../propuesta/assets/shots/project-top.jpg" alt="" /><figcaption>Página de un proyecto con sus indicadores clave y el marco lógico.</figcaption></figure>
+      <h3 class="h-sub">Avance ponderado</h3>
+      <p>No todas las actividades pesan lo mismo. Cada actividad tiene un peso frente a sus hermanas y puede dividirse en subactividades con sus propios pesos. El avance se calcula de abajo hacia arriba: solo las subactividades reciben avances verificados y cada nivel superior es el promedio ponderado de sus hijas.</p>
+      <figure class="dg">
+        <pre class="mermaid">
+flowchart LR
+  P["Reforestación con especies nativas<br/><b>60 %</b>"]
+  P --> A1["Vivero comunal<br/>peso 25 % · 91 %"]
+  P --> A2["Plantación en áreas degradadas<br/>peso 45 % · 50 %"]
+  P --> A3["Mantenimiento y monitoreo<br/>peso 15 % · 32 %"]
+  P --> A4["Gobernanza forestal<br/>peso 15 % · 65 %"]
+  A1 --> S1["Construcción del vivero<br/>40 % · 100 %"]
+  A1 --> S2["Recolección de semillas<br/>30 % · 100 %"]
+  A1 --> S3["Producción de plantones<br/>30 % · 70 %"]
+  A2 --> S4["Delimitación con GPS<br/>20 % · 100 %"]
+  A2 --> S5["Campaña 1 · 60 ha<br/>40 % · 75 %"]
+  A2 --> S6["Campaña 2 · 60 ha<br/>40 % · 0 %"]
+  classDef top fill:#2f6fe4,stroke:#2f6fe4,color:#ffffff
+  class P top
+        </pre>
+        <figcaption>Figura 4. Ejemplo: 0,25 × 91 + 0,45 × 50 + 0,15 × 32 + 0,15 × 65 = 60 %.</figcaption>
+      </figure>
+    </section>
+    <section class="page">
+      <h3 class="h-sub">Fórmulas</h3>
+      <table class="tbl">
+        <thead><tr><th>Cálculo</th><th>Fórmula</th></tr></thead>
+        <tbody>
+          <tr><td>Avance de una actividad con hijas</td><td>Σ (peso de la hija × avance de la hija) / Σ pesos</td></tr>
+          <tr><td>Avance programado a la fecha</td><td>Lineal entre la fecha de inicio y la de fin de cada subactividad, agregado con los mismos pesos</td></tr>
+          <tr><td>Índice de cronograma</td><td>Avance real / avance programado. En plazo ≥ 0,9; atención ≥ 0,7; en riesgo &lt; 0,7</td></tr>
+          <tr><td>Cumplimiento de un indicador</td><td>(valor alcanzado − línea base) / (meta − línea base). Sirve también para indicadores que deben bajar</td></tr>
+          <tr><td>Semáforo del indicador</td><td>En meta ≥ 90 %; atención ≥ 60 %; crítico &lt; 60 %</td></tr>
+        </tbody>
+      </table>
+      <figure class="shot"><img src="../propuesta/assets/shots/project-acts.jpg" alt="" /><figcaption>Tabla de actividades: peso, avance real, marca de lo programado, fechas, evidencias y responsable.</figcaption></figure>
+      <h3 class="h-sub">Ficha del indicador</h3>
+      <p>Cada indicador registra nivel del marco lógico (objetivo, resultado), unidad, línea base, meta, frecuencia de medición, fuente de verificación, responsable y desagregaciones (sexo, edad, pueblo, comunidad). Los indicadores de proyecto pueden vincularse a los objetivos estratégicos institucionales para agregarse a nivel de cartera.</p>
+    </section>
+
+    <!-- ================= 5. MRV ================= -->
+    <section class="page" id="s5">
+      <h2 class="h-sec"><span>5</span>Seguimiento y verificación (MRV)</h2>
+      <p class="lead">Un avance solo cuenta cuando alguien lo verificó. El técnico registra en campo, incluso sin conexión, y Coordinación revisa la evidencia antes de que el dato llegue a los indicadores y a los reportes.</p>
+      <figure class="dg">
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor T as Técnico en campo
+  participant M as App en el celular
+  participant S as Sistema
+  actor C as Coordinación
+  T->>M: Registra avance, participantes por sexo y edad, fotos con GPS y acta
+  Note over M: Sin señal: se guarda como borrador en el dispositivo
+  M->>S: Sincroniza al recuperar conexión
+  S->>C: Avisa que hay un avance por verificar
+  C->>S: Revisa evidencias y lista de criterios
+  alt Evidencia completa
+    C->>S: Verifica
+    S->>S: Recalcula avance ponderado, indicadores y mapa
+    S-->>T: Avance verificado
+  else Falta información
+    C->>S: Observa con un comentario obligatorio
+    S-->>T: Devuelve el avance para corregir
+  end
+  S->>S: Registra cada paso en la auditoría
+        </pre>
+        <figcaption>Figura 5. Registro y verificación de un avance.</figcaption>
+      </figure>
+      <h3 class="h-sub">Qué se registra en cada avance</h3>
+      <p>Fecha de ejecución, responsable, territorio y comunidad, avance físico, participantes o beneficiarios desagregados, descripción, coordenadas, evidencias (fotos, actas, listas de asistencia, audio) y el periodo de reporte. Las fotos se comprimen en el dispositivo para subir con poca señal.</p>
+    </section>
+    <section class="page">
+      <figure class="shot"><img src="../propuesta/assets/shots/verify.jpg" alt="" /><figcaption>Bandeja de verificación: salto de avance, impacto en el proyecto, participantes, evidencias y lista de criterios.</figcaption></figure>
+      <h3 class="h-sub">Cierre de periodo</h3>
+      <p>Al final de cada periodo (por ejemplo, un trimestre), Coordinación cierra el periodo: los avances verificados quedan congelados para ese corte, las alertas muestran lo pendiente y los reportes del periodo se generan sobre datos que ya no cambian.</p>
+      <h3 class="h-sub">Alertas automáticas</h3>
+      <ul class="list">
+        <li>Actividades vencidas sin completar.</li>
+        <li>Proyectos cuyo índice de cronograma baja de 0,9 o de 0,7.</li>
+        <li>Indicadores en estado crítico.</li>
+        <li>Avances pendientes de verificación por más de siete días.</li>
+        <li>Periodo próximo a cerrar con registros incompletos.</li>
+      </ul>
+    </section>
+
+    <!-- ================= 6. PLANIFICACIÓN ================= -->
+    <section class="page" id="s6">
+      <h2 class="h-sec"><span>6</span>Planificación: timeline y calendario</h2>
+      <p class="lead">La cartera completa se ve en el tiempo. El timeline muestra cada proyecto y sus componentes, rellenos según su avance real; el calendario reúne vencimientos, hitos, asambleas y cierres de periodo.</p>
+      <figure class="shot"><img src="../propuesta/assets/shots/timeline.jpg" alt="" /><figcaption>Timeline de la cartera con la línea de hoy.</figcaption></figure>
+      <figure class="shot"><img src="../propuesta/assets/shots/calendar.jpg" alt="" /><figcaption>Calendario mensual con vencimientos de actividades y eventos.</figcaption></figure>
+      <p class="note">Cada vista tiene su propia dirección web: al compartir un enlace, la otra persona abre exactamente la misma vista, filtro o registro.</p>
+    </section>
+
+    <!-- ================= 7. REPORTES ================= -->
+    <section class="page" id="s7">
+      <h2 class="h-sec"><span>7</span>Reportes</h2>
+      <p class="lead">Casi todos los financiadores de cooperación piden dos productos: una matriz de seguimiento de indicadores por periodo y un informe narrativo. El sistema genera ambos con lo verificado, más un tablero para la gestión diaria.</p>
+      <figure class="shot"><img src="../propuesta/assets/shots/reports-dash.jpg" alt="" /><figcaption>Tablero de cartera: avance real frente a programado, personas alcanzadas y semáforo de indicadores.</figcaption></figure>
+      <figure class="dg sm">
+        <pre class="mermaid">
+flowchart TB
+  V[(Avances<br/>verificados)] --> K[Motor de cálculo]
+  I[(Indicadores y metas)] --> K
+  D[(Documentos y actas)] --> N
+  K --> T[Tablero de cartera]
+  K --> M[Matriz de indicadores<br/>por periodo]
+  K --> N[Informe narrativo]
+  P[Plantilla del<br/>financiador] --> N
+  N --> R{Revisión humana}
+  R --> X[PDF, Excel o Word]
+        </pre>
+        <figcaption>Figura 6. Los reportes salen de la misma fuente; el informe narrativo siempre pasa por revisión humana.</figcaption>
+      </figure>
+    </section>
+    <section class="page">
+      <div class="two">
+        <figure class="shot"><img src="../propuesta/assets/shots/reports-itt.jpg" alt="" /><figcaption>Matriz de seguimiento: valor frente a meta acumulada por trimestre.</figcaption></figure>
+        <figure class="shot"><img src="../propuesta/assets/shots/reports-narr.jpg" alt="" /><figcaption>Informe narrativo: tablas del sistema y texto propuesto por la IA.</figcaption></figure>
+      </div>
+      <h3 class="h-sub">Catálogo inicial</h3>
+      <table class="tbl">
+        <thead><tr><th>Reporte</th><th>Para quién</th><th>Contenido</th></tr></thead>
+        <tbody>
+          <tr><td>Tablero de cartera</td><td>Coordinación</td><td>Avance real frente a programado, salud del cronograma, personas alcanzadas, semáforo de indicadores</td></tr>
+          <tr><td>Matriz de indicadores</td><td>Financiadores</td><td>Línea base, meta, valor por periodo y porcentaje de cumplimiento</td></tr>
+          <tr><td>Informe narrativo</td><td>Financiadores</td><td>Datos generales, resumen, avance por resultado, población, dificultades, lecciones y anexo de evidencias</td></tr>
+          <tr><td>Ficha de proyecto</td><td>Todos según rol</td><td>Resumen de una página para reuniones y asambleas</td></tr>
+          <tr><td>Avance por territorio</td><td>Coordinación, financiadores</td><td>Cifras por región, distrito y comunidad</td></tr>
+          <tr><td>Banco de ideas</td><td>Coordinación</td><td>Embudo de ideas, ranking de puntajes y tiempos por etapa</td></tr>
+          <tr><td>Calidad de datos</td><td>Coordinación</td><td>Avances sin evidencia, verificaciones atrasadas y campos incompletos</td></tr>
+        </tbody>
+      </table>
+      <p>Cada financiador puede tener su propia plantilla de informe. Todo reporte se exporta a PDF y Excel, y el informe narrativo también a Word.</p>
+    </section>
+
+    <!-- ================= 8. MAPA ================= -->
+    <section class="page" id="s8">
+      <h2 class="h-sec"><span>8</span>Mapa de intervención y galería</h2>
+      <p class="lead">Un mapa del Perú con cada comunidad donde se interviene. Al elegir una comunidad aparecen sus personas alcanzadas, los indicadores del proyecto, los avances registrados allí y una galería de fotos georreferenciadas.</p>
+      <figure class="shot"><img src="../propuesta/assets/shots/map-site.jpg" alt="" /><figcaption>Detalle de una comunidad con su galería.</figcaption></figure>
+      <ul class="list">
+        <li>Niveles territoriales con códigos de ubigeo: departamento, provincia, distrito y comunidad.</li>
+        <li>Filtros por proyecto, estado y tipo de intervención; capa de ideas en cartera para ver dónde se viene la próxima intervención.</li>
+        <li>Las fotos de los avances verificados alimentan la galería con su fecha y coordenadas. Solo se muestran las que tienen consentimiento.</li>
+      </ul>
+    </section>
+
+    <!-- ================= 9. IA ================= -->
+    <section class="page" id="s9">
+      <h2 class="h-sec"><span>9</span>Asistente de IA con RAG y permisos por rol</h2>
+      <p class="lead">El asistente responde preguntas en castellano usando dos fuentes: herramientas que consultan la base de datos y una búsqueda en los documentos de los proyectos (RAG, generación aumentada con recuperación). Antes de consultar cualquier dato, revisa qué puede ver la persona que pregunta.</p>
+      <figure class="dg md">
+        <pre class="mermaid">
+flowchart TB
+  U([Usuario con rol]) --> Q[Pregunta en<br/>lenguaje natural]
+  Q --> L[Modelo de lenguaje<br/>con llamado a herramientas]
+  L --> G{Guardia de permisos<br/>rol · organización<br/>territorio · proyecto}
+  G -- "permitido" --> H
+  G -- "permitido" --> RAG
+  G -- "denegado" --> DN[Respuesta de acceso restringido<br/>y botón Solicitar acceso]
+  subgraph H["Herramientas de datos"]
+    T1[listar_actividades] --> DB[(Base de datos<br/>seguridad por fila)]
+    T2[consultar_indicadores] --> DB
+    T3[contar_beneficiarios] --> DB
+  end
+  subgraph RAG["Búsqueda en documentos"]
+    F[Filtro por permisos] --> VX[(Índice vectorial<br/>actas e informes)]
+  end
+  H --> W[Redacción solo con<br/>datos devueltos]
+  RAG --> W
+  W --> A([Respuesta con citas<br/>y enlaces a cada registro])
+  A --> AU[(Auditoría)]
+  DN --> AU
+  classDef guard fill:#fdeee2,stroke:#ea7a26,color:#0e1b33
+  classDef deny fill:#fbe6e4,stroke:#c8463b,color:#0e1b33
+  classDef ok fill:#e3f4ee,stroke:#1f8a6e,color:#0e1b33
+  class G guard
+  class DN deny
+  class A ok
+        </pre>
+        <figcaption>Figura 7. Arquitectura del asistente: la guardia de permisos actúa antes de cualquier consulta.</figcaption>
+      </figure>
+      <h3 class="h-sub">Tres reglas que no se negocian</h3>
+      <ul class="list">
+        <li><b>Mismos permisos que la interfaz.</b> Las herramientas se ejecutan con la identidad de quien pregunta; la base aplica seguridad por fila.</li>
+        <li><b>Ninguna cifra sin herramienta.</b> El modelo solo redacta con datos devueltos por una consulta o un documento, y cita la fuente.</li>
+        <li><b>Filtro antes de buscar.</b> Cada fragmento de documento lleva metadatos de proyecto y visibilidad; los que el rol no puede ver no se recuperan.</li>
+      </ul>
+    </section>
+    <section class="page">
+      <h3 class="h-sub">Cómo se preparan los documentos (RAG)</h3>
+      <figure class="dg sm">
+        <pre class="mermaid">
+flowchart TB
+  subgraph Ingesta["Al subir un documento"]
+    direction LR
+    D1[Acta, informe<br/>u observación] --> D2[Extracción<br/>de texto]
+    D2 --> D3[División en<br/>fragmentos]
+    D3 --> D4[Metadatos: proyecto,<br/>comunidad, fecha, visibilidad]
+    D4 --> D5[Vectorización]
+    D5 --> IX[(Índice vectorial)]
+  end
+  subgraph Consulta["Al preguntar"]
+    direction LR
+    Q1[Pregunta] --> Q2[Filtro por permisos<br/>del usuario]
+    Q2 --> Q3[Búsqueda semántica]
+    IX --> Q3
+    Q3 --> Q4[Reordenamiento por<br/>relevancia]
+    Q4 --> Q5[Contexto con citas<br/>para el modelo]
+  end
+        </pre>
+        <figcaption>Figura 8. Ingesta y consulta de documentos.</figcaption>
+      </figure>
+      <h3 class="h-sub">Cuando la respuesta no le corresponde al rol</h3>
+      <figure class="dg">
+        <pre class="mermaid">
+sequenceDiagram
+  actor T as Técnico
+  participant A as Asistente
+  participant G as Guardia de permisos
+  participant AU as Auditoría
+  actor C as Coordinación
+  T->>A: ¿Cuánto presupuesto tiene cada proyecto?
+  A->>G: verificar_permisos(rol técnico, recurso presupuesto)
+  G-->>A: Denegado
+  Note over A: No ejecuta ninguna consulta a la base
+  A-->>T: La información está restringida para tu rol.<br/>La puede consultar Coordinación.
+  A->>AU: Registra el intento denegado
+  T->>A: Solicitar acceso
+  A->>C: Notifica la solicitud
+  A->>AU: Registra la solicitud
+        </pre>
+        <figcaption>Figura 9. Respuesta ante una consulta no autorizada.</figcaption>
+      </figure>
+    </section>
+    <section class="page">
+      <figure class="shot narrow"><img src="../propuesta/assets/shots/ai-chat.jpg" alt="" /><figcaption>Un técnico consulta las actividades retrasadas (filtradas a sus proyectos) y luego pide el presupuesto, que le está restringido.</figcaption></figure>
+      <h3 class="h-sub">Catálogo inicial de herramientas</h3>
+      <table class="tbl">
+        <thead><tr><th>Herramienta</th><th>Responde a</th><th>Roles</th></tr></thead>
+        <tbody>
+          <tr><td class="code">listar_proyectos</td><td>¿Qué proyectos hay en Loreto?</td><td>Todos, según su ámbito</td></tr>
+          <tr><td class="code">resumen_proyecto</td><td>Resume los avances del proyecto</td><td>Coordinación, técnico asignado, financiador propio</td></tr>
+          <tr><td class="code">actividades_retrasadas</td><td>¿Qué actividades están retrasadas?</td><td>Coordinación, técnicos</td></tr>
+          <tr><td class="code">indicadores_bajo_avance</td><td>¿Qué indicadores están en riesgo?</td><td>Coordinación, financiador propio</td></tr>
+          <tr><td class="code">beneficiarios_por_territorio</td><td>¿Cuántas mujeres hemos alcanzado?</td><td>Coordinación, técnicos, financiador propio</td></tr>
+          <tr><td class="code">buscar_documentos</td><td>¿Qué se acordó en la asamblea de mayo?</td><td>Según la visibilidad de cada documento</td></tr>
+          <tr><td class="code">borrador_informe</td><td>Redacta el resumen del trimestre</td><td>Coordinación</td></tr>
+          <tr><td class="code">auditoria</td><td>¿Quién aprobó esta idea?</td><td>Coordinación, administrador</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Privacidad: al modelo solo se envían datos agregados, sin nombres ni documentos de identidad. Se usa un proveedor con acuerdo de no entrenar con los datos y de tratamiento de datos, en línea con la Ley N.° 29733 de Protección de Datos Personales.</p>
+    </section>
+
+    <!-- ================= 10. ACTORES ================= -->
+    <section class="page" id="s10">
+      <h2 class="h-sec"><span>10</span>Actores aliados</h2>
+      <p class="lead">Un directorio de financiadores, organizaciones indígenas, Estado, academia y organizaciones comunales, vinculado a los proyectos que apoyan y a las ideas donde podrían sumarse.</p>
+      <figure class="shot"><img src="../propuesta/assets/shots/actors-rel.jpg" alt="" /><figcaption>Relaciones entre actores, proyectos (línea continua) e ideas (línea punteada).</figcaption></figure>
+      <p>Cada actor tiene su ficha con tipo, ámbito, rol y aporte en cada proyecto (monetario o en especie), interacciones registradas y documentos como convenios. Los datos de contacto personales se guardan en una ficha protegida.</p>
+
+      <!-- ================= 11. AUDITORÍA ================= -->
+      <h2 class="h-sec" id="s11"><span>11</span>Auditoría</h2>
+      <p class="lead">Cada cambio queda registrado: quién lo hizo, cuándo, qué valor tenía antes, qué valor tiene después y con qué justificación.</p>
+      <figure class="dg sm">
+        <pre class="mermaid">
+flowchart TB
+  E1["Evento 101<br/>Ana priorizó IDEA-011<br/>huella 197ae23a"] --> E2["Evento 102<br/>Ana aprobó PRY-2026-014<br/>anterior 197ae23a<br/>huella 5c01d9e4"]
+  E2 --> E3["Evento 103<br/>Jorge registró AV-0148<br/>anterior 5c01d9e4<br/>huella a0f3b712"]
+  E3 --> E4["Evento 104<br/>Ana verificó AV-0148<br/>anterior a0f3b712<br/>huella e91c44d0"]
+        </pre>
+        <figcaption>Figura 10. Cadena de eventos: cada huella incluye la del evento anterior; alterar uno rompe la cadena desde ese punto.</figcaption>
+      </figure>
+    </section>
+    <section class="page">
+      <figure class="shot"><img src="../propuesta/assets/shots/audit.jpg" alt="" /><figcaption>Registro de auditoría con tabla de antes y después.</figcaption></figure>
+      <ul class="list">
+        <li>Tabla de solo inserción: ningún rol, ni el administrador, puede editar o borrar eventos.</li>
+        <li>Cubre ideas, proyectos, avances, verificaciones, consultas al asistente (permitidas y denegadas), actores y exportaciones.</li>
+        <li>Cada idea y proyecto muestra su propio historial; Coordinación ve el registro completo con filtros por tipo y persona.</li>
+        <li>Una verificación de integridad recorre la cadena y detecta cualquier alteración.</li>
+      </ul>
+
+    </section>
+    <section class="page">
+      <!-- ================= 12. ROLES ================= -->
+      <h2 class="h-sec" id="s12"><span>12</span>Roles y permisos</h2>
+      <table class="tbl">
+        <thead><tr><th>Puede</th><th>Coordinación</th><th>Técnico</th><th>Comunidad</th><th>Financiador</th></tr></thead>
+        <tbody>
+          <tr><td>Proponer ideas</td><td>Sí</td><td>Sí</td><td>Sí</td><td>No</td></tr>
+          <tr><td>Evaluar y priorizar ideas</td><td>Sí</td><td>Evalúa</td><td>No</td><td>No</td></tr>
+          <tr><td>Formular y aprobar proyectos</td><td>Sí</td><td>Formula</td><td>No</td><td>No</td></tr>
+          <tr><td>Registrar avances</td><td>Sí</td><td>Sus proyectos</td><td>A validar</td><td>No</td></tr>
+          <tr><td>Verificar avances</td><td>Sí</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><td>Ver avances e indicadores</td><td>Todo</td><td>Sus proyectos</td><td>Su comunidad</td><td>Lo que financia</td></tr>
+          <tr><td>Ver presupuesto</td><td>Sí</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><td>Ver la auditoría completa</td><td>Sí</td><td>No</td><td>No</td><td>No</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Un administrador gestiona usuarios, catálogos y configuración, sin acceso a modificar registros de proyectos. Si las comunidades registran avances desde el territorio se definirá en el taller de validación.</p>
+    </section>
+
+    <!-- ================= 13. ARQUITECTURA ================= -->
+    <section class="page" id="s13">
+      <h2 class="h-sec"><span>13</span>Arquitectura técnica y modelo de datos</h2>
+      <p class="lead">Cinco capas, cada una con una sola responsabilidad. La seguridad se aplica en la base de datos, no solo en la interfaz.</p>
+      <figure class="dg">
+        <pre class="mermaid">
+flowchart TB
+  subgraph U["Usuarios y roles"]
+    u1[Coordinación] ~~~ u2[Técnicos] ~~~ u3[Comunidades] ~~~ u4[Financiadores]
+  end
+  subgraph C["Clientes"]
+    c1[Aplicación web adaptable] ~~~ c2[Instalable en el celular<br/>con borradores locales]
+  end
+  subgraph S["Servicios"]
+    s1[API y módulos] --> s2[Motor de cálculo MRV]
+    s1 --> s3[Generador de reportes]
+    s1 --> s4[Servicio del asistente IA]
+    s1 --> s5[Auditoría]
+  end
+  subgraph D["Datos"]
+    d1[(Base de datos relacional<br/>con seguridad por fila)] ~~~ d2[(Almacenamiento<br/>de evidencias)] ~~~ d3[(Índice vectorial)]
+  end
+  subgraph F["Segunda etapa"]
+    f1[Integración financiera<br/>ejecución presupuestaria]
+  end
+  U --> C --> S --> D
+  D -.-> F
+  s4 -. "proveedor de modelo<br/>sin entrenamiento con datos" .- X[[Servicio externo de IA]]
+        </pre>
+        <figcaption>Figura 11. Capas del sistema.</figcaption>
+      </figure>
+    </section>
+    <section class="page">
+      <h3 class="h-sub">Modelo de datos (alto nivel)</h3>
+      <figure class="dg">
+        <pre class="mermaid">
+erDiagram
+  IDEA ||--o{ EVALUACION : recibe
+  IDEA ||--o| PROYECTO : "se convierte en"
+  PROYECTO ||--|{ RESULTADO : "marco lógico"
+  RESULTADO ||--o{ INDICADOR : "se mide con"
+  PROYECTO ||--|{ ACTIVIDAD : contiene
+  ACTIVIDAD ||--o{ ACTIVIDAD : "subactividad"
+  ACTIVIDAD ||--o{ AVANCE : registra
+  AVANCE ||--o{ EVIDENCIA : adjunta
+  AVANCE }o--|| COMUNIDAD : "ocurre en"
+  COMUNIDAD }o--|| TERRITORIO : pertenece
+  PROYECTO }o--o{ ACTOR : "financia o apoya"
+  USUARIO ||--o{ EVENTO_AUDITORIA : genera
+  PROYECTO ||--o{ PARTIDA_PRESUPUESTO : "segunda etapa"
+  ACTIVIDAD ||--o{ GASTO : "segunda etapa"
+  ACTIVIDAD {
+    string nombre
+    decimal peso
+    date inicio
+    date fin
+    decimal avance_verificado
+  }
+  INDICADOR {
+    string unidad
+    decimal linea_base
+    decimal meta
+    string frecuencia
+  }
+  AVANCE {
+    decimal avance_fisico
+    int mujeres
+    int hombres
+    int ninez
+    string estado
+  }
+  EVENTO_AUDITORIA {
+    datetime fecha
+    json antes
+    json despues
+    string justificacion
+    string huella
+  }
+        </pre>
+        <figcaption>Figura 12. Entidades principales. Las partidas y gastos de la segunda etapa se amarran a proyectos y actividades existentes.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ================= 14. RNF ================= -->
+    <section class="page" id="s14">
+      <h2 class="h-sec"><span>14</span>Requisitos no funcionales</h2>
+      <table class="tbl">
+        <thead><tr><th>Requisito</th><th>Cómo se cumple</th></tr></thead>
+        <tbody>
+          <tr><td>Web y móvil</td><td>Aplicación web adaptable, instalable en el celular.</td></tr>
+          <tr><td>Conectividad limitada</td><td>Formularios livianos, borradores guardados en el dispositivo, fotos comprimidas y reintento automático de subida. En una fase posterior, modo completamente sin conexión o integración con KoboToolbox.</td></tr>
+          <tr><td>Roles y seguridad</td><td>Permisos por rol, organización, territorio y proyecto, aplicados también en la base de datos.</td></tr>
+          <tr><td>Auditoría</td><td>Registro inalterable con antes, después, justificación y cadena de huellas.</td></tr>
+          <tr><td>Evidencias</td><td>PDF, imágenes, Word, Excel y audio, con límite de tamaño y compresión.</td></tr>
+          <tr><td>Exportación</td><td>PDF y Excel; Word para el informe narrativo.</td></tr>
+          <tr><td>Respaldos</td><td>Diarios, guardados 30 días, con prueba de restauración mensual.</td></tr>
+          <tr><td>Interfaz sencilla</td><td>Lenguaje claro, pocos pasos para registrar un avance y ayudas en pantalla.</td></tr>
+          <tr><td>Pertinencia cultural y lingüística</td><td>Interfaz preparada para traducción; catálogos editables de pueblos, comunidades y tipos de intervención.</td></tr>
+          <tr><td>Protección de datos</td><td>Ley N.° 29733: consentimiento para fotos, datos agregados de beneficiarios y visibilidad por evidencia.</td></tr>
+          <tr><td>Direcciones compartibles</td><td>Cada vista, filtro y registro tiene su propia dirección web.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================= 15. PLAN ================= -->
+    <section class="page" id="s15">
+      <h2 class="h-sec"><span>15</span>Plan de trabajo de tres meses</h2>
+      <p class="lead">Empezamos validando el prototipo con el equipo y terminamos con un piloto de proyectos reales y el equipo capacitado.</p>
+      <figure class="dg">
+        <pre class="mermaid">
+gantt
+  dateFormat YYYY-MM-DD
+  axisFormat %d/%m
+  tickInterval 2week
+  section Mes 1
+  Talleres de validación y ajustes        :a1, 2027-02-01, 3w
+  Usuarios, roles, territorios y auditoría :a2, 2027-02-08, 4w
+  Banco de ideas y priorización           :a3, 2027-02-15, 4w
+  section Mes 2
+  Proyectos, marco lógico e indicadores   :b1, 2027-03-01, 4w
+  Avances, evidencias y verificación      :b2, 2027-03-08, 4w
+  section Mes 3
+  Reportes y mapa                         :c1, 2027-03-29, 3w
+  Asistente IA                            :c2, 2027-04-05, 3w
+  Piloto con proyectos reales y capacitación :crit, c3, 2027-04-12, 3w
+        </pre>
+        <figcaption>Figura 13. Cronograma referencial; la fecha de inicio se define con la firma.</figcaption>
+      </figure>
+      <table class="tbl">
+        <thead><tr><th>Mes</th><th>Hito de cierre</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Prototipo validado; banco de ideas en uso con ideas reales.</td></tr>
+          <tr><td>2</td><td>Proyectos cargados con marco lógico; primeros avances verificados.</td></tr>
+          <tr><td>3</td><td>Reportes del primer periodo generados desde el sistema; equipo capacitado.</td></tr>
+        </tbody>
+      </table>
+      <p>Después del tercer mes: reportes avanzados, modo completamente sin conexión, captura comunitaria y la integración financiera.</p>
+    </section>
+
+    <!-- ================= 16. ÉXITO, RIESGOS, SEGUNDA ETAPA ================= -->
+    <section class="page" id="s16">
+      <h2 class="h-sec"><span>16</span>Indicadores de éxito, riesgos y segunda etapa</h2>
+      <h3 class="h-sub">Cómo sabremos que funciona, al mes 3</h3>
+      <table class="tbl">
+        <thead><tr><th>Indicador</th><th class="r">Meta</th></tr></thead>
+        <tbody>
+          <tr><td>Proyectos activos con marco lógico completo</td><td class="r">≥ 3</td></tr>
+          <tr><td>Ideas registradas en el banco</td><td class="r">≥ 10</td></tr>
+          <tr><td>Usuarios capacitados que usan el sistema</td><td class="r">≥ 80 %</td></tr>
+          <tr><td>Avances registrados con evidencia</td><td class="r">≥ 80 %</td></tr>
+          <tr><td>Avances verificados en siete días o menos</td><td class="r">≥ 70 %</td></tr>
+          <tr><td>Tiempo para producir un informe de periodo</td><td class="r">−50 %</td></tr>
+          <tr><td>Satisfacción de usuarios</td><td class="r">≥ 4 / 5</td></tr>
+        </tbody>
+      </table>
+      <h3 class="h-sub">Riesgos y cómo los prevenimos</h3>
+      <table class="tbl">
+        <thead><tr><th>Riesgo</th><th>Medida</th></tr></thead>
+        <tbody>
+          <tr><td>Poca adopción por carga de trabajo o costumbre de usar Excel</td><td>Formularios mínimos, importación desde Excel, capacitación práctica y una persona referente por equipo.</td></tr>
+          <tr><td>Conectividad en territorio</td><td>Borradores locales y reintento; modo sin conexión en la fase siguiente.</td></tr>
+          <tr><td>Datos de calidad desigual</td><td>Verificación en dos niveles, validaciones y reporte de calidad de datos.</td></tr>
+          <tr><td>Privacidad de comunidades y personas</td><td>Datos agregados, consentimiento y visibilidad por evidencia.</td></tr>
+          <tr><td>IA que responde mal o expone datos</td><td>Permisos del usuario en cada herramienta, citas obligatorias, nada de cifras sin consulta, revisión humana y auditoría.</td></tr>
+          <tr><td>Alcance amplio para tres meses</td><td>Prioridades fijas por mes; lo avanzado pasa a la siguiente fase.</td></tr>
+          <tr><td>Formatos distintos por financiador</td><td>Plantillas de informe configurables.</td></tr>
+        </tbody>
+      </table>
+      <h3 class="h-sub">Segunda etapa: integración financiera</h3>
+      <p>El modelo de datos ya prevé partidas presupuestarias por proyecto y gastos por actividad. En la segunda etapa se suman la ejecución presupuestaria, la relación entre avance físico y avance financiero, y reportes financieros por financiador, sin rehacer lo construido.</p>
+    </section>
+
+    <script type="module">
+      import mermaid from './node_modules/mermaid/dist/mermaid.esm.min.mjs';
+      await document.fonts.ready;
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        securityLevel: 'loose',
+        fontFamily: 'Schibsted Grotesk, sans-serif',
+        themeVariables: {
+          fontFamily: 'Schibsted Grotesk, sans-serif',
+          fontSize: '15px',
+          primaryColor: '#eaf1fd',
+          primaryBorderColor: '#2f6fe4',
+          primaryTextColor: '#0e1b33',
+          secondaryColor: '#f5f7fa',
+          tertiaryColor: '#ffffff',
+          lineColor: '#6a768b',
+          textColor: '#0e1b33',
+          clusterBkg: '#f5f7fa',
+          clusterBorder: '#dbe2ec',
+          edgeLabelBackground: '#ffffff',
+          actorBkg: '#eaf1fd',
+          actorBorder: '#2f6fe4',
+          signalColor: '#3c4a63',
+          noteBkgColor: '#fdeee2',
+          noteBorderColor: '#ea7a26',
+          labelBoxBkgColor: '#eaf1fd',
+          activationBkgColor: '#eaf1fd',
+          sectionBkgColor: '#f5f7fa',
+          altSectionBkgColor: '#ffffff',
+          taskBkgColor: '#2f6fe4',
+          taskBorderColor: '#2f6fe4',
+          critBkgColor: '#ea7a26',
+          critBorderColor: '#ea7a26',
+          gridColor: '#dbe2ec',
+          todayLineColor: 'transparent',
+        },
+        flowchart: { curve: 'basis', padding: 14, nodeSpacing: 36, rankSpacing: 44, htmlLabels: true },
+        sequence: { mirrorActors: false, actorMargin: 60, messageFontSize: 14, noteFontSize: 13 },
+        gantt: { barHeight: 24, barGap: 6, topPadding: 40, fontSize: 12, sectionFontSize: 13, leftPadding: 60, rightPadding: 20, useWidth: 640 },
+        er: { fontSize: 13 },
+      });
+      try {
+        await mermaid.run({ querySelector: '.mermaid' });
+      } catch (e) {
+        window.__error = String(e);
+      }
+      window.__ready = true;
+    </script>
+  </body>
+</html>
