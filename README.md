@@ -11,6 +11,13 @@ Propuesta para un sistema de gestión, monitoreo, reporte y verificación (MRV) 
 
 Los datos del prototipo son de ejemplo.
 
+## En línea
+
+- Landing: https://propuesta-caaap-178-156-230-233.sslip.io
+- Prototipo: https://prototipo-caaap-178-156-230-233.sslip.io
+
+Desplegados en Dokploy (proyecto `propuesta-caaap`) con los `Dockerfile` de cada carpeta.
+
 ## Ejecutar
 
 Prototipo:
