@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Propuesta · Sistema de gestión y MRV de proyectos para el CAAAP</title>
+    <meta name="description" content="Propuesta de un sistema para gestionar, monitorear, reportar y verificar los proyectos comunitarios del CAAAP: de la idea al informe verificado." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#encargo">Saltar al contenido</a>
+
+    <!-- Río: línea que se dibuja con el scroll y une las estaciones del recorrido -->
+    <svg class="river" id="river" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ea7a26" /><stop offset=".35" stop-color="#2f6fe4" /><stop offset="1" stop-color="#1f8a6e" /></linearGradient></defs><path class="river-bed" id="riverBed" /><path class="river-flow" id="riverFlow" stroke="url(#rg)" /></svg>
+    <div class="rider" id="rider" aria-hidden="true"><span></span>IDEA-011</div>
+
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#top" class="brand">Propuesta MRV</a>
+      <div class="tn-links">
+        <a href="#recorrido">Recorrido</a>
+        <a href="#ia">Asistente IA</a>
+        <a href="#confianza">Auditoría</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#plan">Plan</a>
+      </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero" id="top">
+      <div class="hero-copy">
+        <p class="hero-for">Propuesta para el Centro Amazónico de Antropología y Aplicación Práctica</p>
+        <h1 class="hero-h"><span>Cada proyecto,</span> <span>de la idea comunitaria</span> <span>al informe verificado.</span></h1>
+        <p class="hero-sub">Un solo sistema para registrar ideas, priorizarlas con criterios claros, convertirlas en proyectos medibles, verificar cada avance con evidencia y responder a los financiadores sin rehacer planillas.</p>
+        <div class="hero-act">
+          <a class="btn solid" href="#recorrido">Ver el recorrido</a>
+          <a class="btn ghost" href="http://localhost:5174/ideas" target="_blank" rel="noopener">Abrir el prototipo</a>
+        </div>
+      </div>
+      <div class="hero-stage" id="heroStage">
+        <figure class="win hero-win">
+          <div class="win-bar"><span class="url">/ideas</span></div>
+          <img src="assets/shots/ideas-board.jpg" alt="Tablero del banco de ideas con columnas Registrada, En evaluación, Priorizada y En formulación" width="2880" height="1800" fetchpriority="high" />
+        </figure>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ EL ENCARGO ============ -->
+      <section class="sec encargo" id="encargo">
+        <div class="col">
+          <h2 class="h2">Siete módulos que funcionan como un solo sistema.</h2>
+          <p class="lead">Cada módulo cubre una etapa del ciclo del proyecto y comparte los mismos datos con los demás. Todo funciona en web y en el celular, con poca conectividad, permisos por rol, auditoría completa y pertinencia cultural.</p>
+        </div>
+        <div class="mods">
+          <a class="mod" href="#c-ideas"><b>Banco de ideas</b><span>Tablero por etapas con puntaje de priorización editable.</span></a>
+          <a class="mod" href="#c-proyecto"><b>Ficha y marco lógico</b><span>Cada idea aprobada se convierte en un proyecto con resultados y actividades.</span></a>
+          <a class="mod" href="#c-proyecto"><b>Indicadores y metas</b><span>Línea base, meta y una fórmula de cumplimiento única.</span></a>
+          <a class="mod" href="#c-verifica"><b>Seguimiento con evidencias</b><span>Avances con fotos georreferenciadas, verificados en dos niveles.</span></a>
+          <a class="mod" href="#c-reportes"><b>Reportes analíticos</b><span>Tablero, matriz de indicadores e informe narrativo por financiador.</span></a>
+          <a class="mod" href="#ia"><b>Consulta con IA</b><span>Responde con datos del sistema, cita la fuente y respeta cada rol.</span></a>
+          <a class="mod" href="#confianza"><b>Actores aliados</b><span>Financiadores, organizaciones y Estado, vinculados a proyectos e ideas.</span></a>
+        </div>
+        <div class="gaps">
+          <p class="gaps-h">Además de los módulos, la propuesta define:</p>
+          <ul>
+            <li><b>Roles</b> de coordinación, técnicos, comunidades y financiadores, con un administrador.</li>
+            <li><b>La fórmula de cumplimiento</b> de indicadores y el avance ponderado de actividades.</li>
+            <li><b>El plan de tres meses</b>, con entregables por mes.</li>
+            <li><b>Indicadores de la etapa inicial</b> para medir si el sistema funciona.</li>
+            <li><b>Riesgos y medidas</b>, empezando por la conectividad y la adopción.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ RECORRIDO ============ -->
+      <section class="sec intro-rec" id="recorrido">
+        <div class="col">
+          <h2 class="h2">Sigamos una idea por el sistema.</h2>
+          <p class="lead">En marzo de 2026 la comunidad nativa Nueva Alianza, en Tahuamanu, propuso restaurar bosques dañados por la minería. Esta es la ruta que recorre esa propuesta hasta llegar, verificada, al informe del financiador.</p>
+        </div>
+      </section>
+
+      <!-- Capítulo 1: Banco de ideas (scrollytelling) -->
+      <section class="chap" id="c-ideas" data-station="1">
+        <div class="chap-head col">
+          <span class="st-num">1</span>
+          <h2 class="h2">La idea entra al banco y se prioriza con criterios, no por intuición.</h2>
+        </div>
+        <div class="story" data-story>
+          <div class="story-steps">
+            <article class="step" data-shot="0">
+              <h3>Registrar es rápido</h3>
+              <p>Cualquier técnico o comunidad crea una idea con todo lo necesario para evaluarla: proponente, territorio, problema, población, objetivos, tipo de intervención, alianzas, recursos y prioridad. Solo el nombre es obligatorio; el sistema avisa qué falta para pasar a evaluación.</p>
+            </article>
+            <article class="step" data-shot="1">
+              <h3>Todas las ideas, a la vista</h3>
+              <p>El banco funciona como un tablero por etapas: registrada, en evaluación, priorizada, en formulación y convertida en proyecto. Las archivadas y rechazadas viven en otra vista, con su motivo, y pueden reactivarse.</p>
+            </article>
+            <article class="step" data-shot="2">
+              <h3>Reglas claras para avanzar</h3>
+              <p>Al arrastrar una tarjeta, el tablero muestra dónde puede ir y por qué no puede ir a otro lado: faltan campos, el puntaje no llega al umbral o se intenta saltar una etapa.</p>
+            </article>
+            <article class="step" data-shot="3">
+              <h3>Un puntaje que se puede explicar</h3>
+              <p>Cada evaluador califica seis criterios con pesos editables por Coordinación: alineamiento con el CAAAP, urgencia, población, viabilidad, respaldo comunal y probabilidad de financiamiento. Con 70 puntos o más, la idea se prioriza y queda marcada en naranja.</p>
+            </article>
+          </div>
+          <div class="story-stage">
+            <figure class="win"><div class="win-bar"><span class="url" data-url>/ideas</span></div>
+              <div class="shots">
+                <img src="assets/shots/ideas-new.jpg" alt="Ventana para crear una nueva idea con proponente, territorio, problema, población y prioridad" data-url="/ideas" loading="lazy" />
+                <img src="assets/shots/ideas-board.jpg" alt="Tablero del banco de ideas por etapas" data-url="/ideas" loading="lazy" />
+                <img src="assets/shots/ideas-drag.jpg" alt="Al arrastrar una idea, las columnas indican dónde puede soltarse y por qué no en otras" data-url="/ideas" loading="lazy" />
+                <img src="assets/shots/ideas-drawer.jpg" alt="Panel de una idea priorizada con su puntaje de 83 y los criterios ponderados" data-url="/ideas/IDEA-001" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capítulo 2: Proyecto -->
+      <section class="chap" id="c-proyecto" data-station="2">
+        <div class="chap-head col">
+          <span class="st-num">2</span>
+          <h2 class="h2">Aprobada, la idea se convierte en proyecto y sigue siendo auditable.</h2>
+          <p class="lead">La idea no desaparece: queda enlazada como origen del proyecto, con todo su historial. El proyecto suma lo que una idea no tiene: marco lógico, indicadores con línea base y meta, equipo, financiador y un árbol de actividades.</p>
+        </div>
+        <figure class="win wide reveal">
+          <div class="win-bar"><span class="url">/proyectos/PRY-2026-014</span></div>
+          <img src="assets/shots/project-top.jpg" alt="Página del proyecto Reforestación con especies nativas: fechas, responsables, financiador, adjuntos, indicadores clave y marco lógico" loading="lazy" />
+        </figure>
+
+        <div class="rollup col-wide">
+          <div class="rollup-copy">
+            <h3 class="h3">No todas las actividades pesan lo mismo.</h3>
+            <p>Cada actividad tiene un peso frente a sus hermanas y puede dividirse en subactividades con sus propios pesos. El avance sube solo: las subactividades suman a su actividad y las actividades suman al proyecto. Así un vivero terminado no vale lo mismo que la plantación de 120 hectáreas.</p>
+            <p class="formula">Avance del proyecto = Σ peso × avance de cada actividad</p>
+            <p class="muted">El sistema también calcula lo programado a la fecha. Si el avance real cae por debajo del 90 % de lo programado, el proyecto pasa a «Atención»; por debajo del 70 %, a «En riesgo».</p>
+          </div>
+          <div class="tree" id="tree" aria-label="Ejemplo de cálculo: el proyecto llega a 60 % sumando sus cuatro componentes ponderados">
+            <div class="tree-root"><span>Reforestación con especies nativas</span><b data-count="60">0%</b></div>
+            <div class="tree-kids">
+              <div class="tk" style="--w: 25; --v: 91"><span class="tk-n">Vivero comunal</span><span class="tk-w">peso 25 %</span><span class="tk-bar"><i></i></span><b>91 %</b></div>
+              <div class="tk" style="--w: 45; --v: 50"><span class="tk-n">Plantación en áreas degradadas</span><span class="tk-w">peso 45 %</span><span class="tk-bar"><i></i></span><b>50 %</b></div>
+              <div class="tk" style="--w: 15; --v: 32"><span class="tk-n">Mantenimiento y monitoreo</span><span class="tk-w">peso 15 %</span><span class="tk-bar"><i></i></span><b>32 %</b></div>
+              <div class="tk" style="--w: 15; --v: 65"><span class="tk-n">Gobernanza forestal</span><span class="tk-w">peso 15 %</span><span class="tk-bar"><i></i></span><b>65 %</b></div>
+            </div>
+            <p class="tree-sum">0,25 × 91 + 0,45 × 50 + 0,15 × 32 + 0,15 × 65 = <b>60 %</b></p>
+          </div>
+        </div>
+        <figure class="win wide reveal">
+          <div class="win-bar"><span class="url">/proyectos/PRY-2026-014</span></div>
+          <img src="assets/shots/project-acts.jpg" alt="Tabla de actividades con pesos, avance real, marca de avance programado, fechas y evidencias" loading="lazy" />
+        </figure>
+      </section>
+
+      <!-- Capítulo 3: Planificación -->
+      <section class="chap" id="c-plan" data-station="3">
+        <div class="chap-head col">
+          <span class="st-num">3</span>
+          <h2 class="h2">Toda la cartera en el tiempo.</h2>
+          <p class="lead">Un timeline con los proyectos y sus componentes, rellenos según su avance real, y un calendario con vencimientos, hitos, asambleas y cierres de periodo. Cada vista tiene su propia dirección: se comparte un enlace y se abre exactamente lo mismo.</p>
+        </div>
+        <div class="duo">
+          <figure class="win reveal"><div class="win-bar"><span class="url">/timeline</span></div><img src="assets/shots/timeline.jpg" alt="Timeline de proyectos con barras de avance y línea de hoy" loading="lazy" /></figure>
+          <figure class="win reveal"><div class="win-bar"><span class="url">/calendario?mes=2027-01</span></div><img src="assets/shots/calendar.jpg" alt="Calendario de enero 2027 con vencimientos y eventos" loading="lazy" /></figure>
+        </div>
+        <div class="duo">
+          <figure class="win reveal"><div class="win-bar"><span class="url">/proyectos</span></div><img src="assets/shots/projects-grid.jpg" alt="Proyectos en vista de grilla" loading="lazy" /></figure>
+          <figure class="win reveal"><div class="win-bar"><span class="url">/proyectos?vista=tabla</span></div><img src="assets/shots/projects-table.jpg" alt="Proyectos en vista de tabla con avance real y programado" loading="lazy" /></figure>
+        </div>
+      </section>
+
+      <!-- Capítulo 4: Avance y verificación -->
+      <section class="chap" id="c-verifica" data-station="4">
+        <div class="chap-head col">
+          <span class="st-num">4</span>
+          <h2 class="h2">Un avance solo cuenta cuando alguien lo verificó.</h2>
+          <p class="lead">El técnico registra en campo, incluso sin conexión: cuánto avanzó, con quiénes, dónde y con qué fotos. Coordinación revisa la evidencia y verifica u observa. Recién entonces el avance suma al proyecto y a sus indicadores.</p>
+        </div>
+        <ol class="flow3 col-wide" id="flow3">
+          <li><b>El técnico registra</b><span>Avance físico, participantes por sexo y edad, fotos con GPS y acta. Funciona con poca señal y se sincroniza después.</span></li>
+          <li><b>Coordinación verifica</b><span>Revisa una lista de criterios. Si algo falta, lo observa con un comentario y el avance vuelve al técnico.</span></li>
+          <li><b>Suma al MRV</b><span>El avance verificado actualiza el proyecto, los indicadores, los reportes y el mapa. Todo queda en la auditoría.</span></li>
+        </ol>
+        <figure class="win wide">
+          <div class="win-bar"><span class="url">/verificacion/AV-0148</span></div>
+          <video src="assets/video/verify.webm" poster="assets/shots/verify.jpg" muted playsinline preload="none" data-auto data-start="1.4" aria-label="Video: Coordinación revisa los criterios y verifica un avance; el proyecto sube de 60 a 61 %"></video>
+        </figure>
+      </section>
+
+      <!-- Capítulo 5: Reportes -->
+      <section class="chap" id="c-reportes" data-station="5">
+        <div class="chap-head col">
+          <span class="st-num">5</span>
+          <h2 class="h2">Los informes se arman solos con lo verificado.</h2>
+          <p class="lead">Investigamos cómo reportan los proyectos de cooperación. Casi todos los financiadores piden dos cosas: una matriz de seguimiento de indicadores por periodo y un informe narrativo. El sistema genera ambas, con plantillas por financiador, y un tablero para la gestión diaria.</p>
+        </div>
+        <div class="tabs-demo col-wide" data-tabs>
+          <div class="td-tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-i="0">Tablero de cartera</button>
+            <button role="tab" aria-selected="false" data-i="1">Matriz de indicadores</button>
+            <button role="tab" aria-selected="false" data-i="2">Informe narrativo</button>
+          </div>
+          <p class="td-note" data-note>Avance real frente a programado, personas alcanzadas por sexo y edad, y un semáforo de indicadores. Cada cifra enlaza a su proyecto.</p>
+          <figure class="win">
+            <div class="win-bar"><span class="url" data-url>/reportes</span></div>
+            <div class="shots">
+              <img src="assets/shots/reports-dash.jpg" alt="Tablero de cartera" data-url="/reportes" data-note="Avance real frente a programado, personas alcanzadas por sexo y edad, y un semáforo de indicadores. Cada cifra enlaza a su proyecto." loading="lazy" />
+              <img src="assets/shots/reports-itt.jpg" alt="Matriz de seguimiento de indicadores por trimestre" data-url="/reportes?vista=matriz" data-note="El formato trimestral que piden los financiadores: valor alcanzado frente a la meta acumulada de cada periodo, con semáforo." loading="lazy" />
+              <img src="assets/shots/reports-narr.jpg" alt="Informe narrativo con secciones generadas del sistema y redactadas con IA" data-url="/reportes?vista=narrativo&amp;proyecto=PRY-2026-014" data-note="Las tablas salen del sistema; la IA propone el texto de resumen, dificultades y lecciones, y el equipo lo revisa antes de enviarlo." loading="lazy" />
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Capítulo 6: Territorio -->
+      <section class="chap" id="c-mapa" data-station="6">
+        <div class="chap-head col">
+          <span class="st-num">6</span>
+          <h2 class="h2">Y todo se puede ver en el territorio.</h2>
+          <p class="lead">Un mapa del Perú con cada comunidad donde trabaja el CAAAP. Al elegir una, aparecen sus personas alcanzadas, los indicadores del proyecto, los avances registrados ahí y una galería de fotos georreferenciadas. Una capa muestra también las ideas en cartera, para ver dónde se viene la próxima intervención.</p>
+        </div>
+        <figure class="win wide">
+          <div class="win-bar"><span class="url">/mapa?sitio=p3-0</span></div>
+          <video src="assets/video/map.webm" poster="assets/shots/map-site.jpg" muted playsinline preload="none" data-auto data-start="1.4" aria-label="Video: el mapa vuela entre comunidades de Ucayali, Madre de Dios y Amazonas y abre una foto de la galería"></video>
+        </figure>
+      </section>
+
+      <!-- ============ IA ============ -->
+      <section class="dark" id="ia">
+        <div class="col">
+          <h2 class="h2">Preguntar en castellano y recibir datos, con su fuente.</h2>
+          <p class="lead">El asistente no adivina. Antes de buscar, revisa qué puede ver la persona que pregunta. Luego consulta la base con herramientas de solo lectura y los documentos del proyecto, y responde citando de dónde sale cada cifra.</p>
+        </div>
+        <div class="arch col-wide" id="arch" aria-label="Cómo responde el asistente: pregunta, guardia de permisos, herramientas y documentos, respuesta con fuentes">
+          <div class="arch-node" style="--i: 0"><b>Pregunta</b><span>«¿Qué actividades están retrasadas?»</span></div>
+          <div class="arch-node guard" style="--i: 1"><b>Guardia de permisos</b><span>Rol, organización, territorio y proyecto de quien pregunta</span></div>
+          <div class="arch-fork" style="--i: 2">
+            <div class="arch-node"><b>Herramientas</b><span>Consultas fijas a la base, ejecutadas con los permisos del usuario</span></div>
+            <div class="arch-node"><b>Documentos</b><span>Actas e informes, filtrados por permiso antes de buscar</span></div>
+          </div>
+          <div class="arch-node out" style="--i: 3"><b>Respuesta con fuentes</b><span>Solo cifras devueltas por una herramienta, con enlace a cada registro</span></div>
+          <i class="arch-pulse" aria-hidden="true"></i>
+        </div>
+        <div class="ai-pair col-wide">
+          <figure class="win">
+            <div class="win-bar bar-dark"><span class="url">/asistente?rol=tecnico</span></div>
+            <video src="assets/video/ai.webm" poster="assets/shots/ai-chat.jpg" muted playsinline preload="none" data-auto data-start="1.4" aria-label="Video: un técnico consulta las actividades retrasadas; luego pide el presupuesto y el asistente le indica que esa información está restringida"></video>
+          </figure>
+          <div class="ai-points">
+            <h3 class="h3">Cuando la respuesta no le corresponde a tu rol</h3>
+            <p>El asistente no entrega el dato, explica que está restringido, dice qué rol puede consultarlo y ofrece «Solicitar acceso». El intento queda en la auditoría.</p>
+            <table class="perm">
+              <thead><tr><th>Puede consultar</th><th>Coordinación</th><th>Técnico</th><th>Comunidad</th><th>Financiador</th></tr></thead>
+              <tbody>
+                <tr><td>Avances e indicadores</td><td class="y">Todo</td><td class="p">Sus proyectos</td><td class="p">Su comunidad</td><td class="p">Lo que financia</td></tr>
+                <tr><td>Bandeja de verificación</td><td class="y">Todo</td><td class="p">Lo suyo</td><td class="n">No</td><td class="n">No</td></tr>
+                <tr><td>Presupuesto</td><td class="y">Todo</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+                <tr><td>Datos personales</td><td class="n">No</td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr>
+              </tbody>
+            </table>
+            <p class="muted">Ningún rol obtiene nombres ni documentos de identidad por el asistente: solo cifras agregadas, en línea con la Ley N.° 29733 de Protección de Datos Personales.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONFIANZA ============ -->
+      <section class="sec" id="confianza">
+        <div class="col">
+          <h2 class="h2">Quién aprobó qué, cuándo y por qué. Siempre.</h2>
+          <p class="lead">Cada cambio en una idea, un proyecto o un avance, cada consulta a la IA y cada exportación queda en un registro que nadie puede editar ni borrar. Cada evento guarda la huella del anterior: si alguien altera uno, la cadena se rompe y el sistema lo detecta.</p>
+        </div>
+        <div class="chain col-wide" id="chain">
+          <div class="blk"><span class="b-t">16 oct, 12:24</span><b>Ana priorizó IDEA-011</b><span class="b-d">En evaluación → Priorizada</span><code>huella 197ae23a</code></div>
+          <div class="blk"><span class="b-t">20 abr, 09:10</span><b>Ana aprobó PRY-2026-014</b><span class="b-d">Checklist de formulación 6/6</span><code>huella 5c01d9e4</code></div>
+          <div class="blk"><span class="b-t">22 dic, 08:30</span><b>Jorge registró AV-0148</b><span class="b-d">Avance 75 % → 82 %, 4 fotos</span><code>huella a0f3b712</code></div>
+          <div class="blk"><span class="b-t">28 dic, 17:15</span><b>Ana verificó AV-0148</b><span class="b-d">Criterios revisados 4/4</span><code>huella e91c44d0</code></div>
+          <button class="btn ghost small chain-btn" data-chain>Simular una alteración</button>
+        </div>
+        <div class="duo">
+          <figure class="win reveal"><div class="win-bar"><span class="url">/auditoria</span></div><img src="assets/shots/audit.jpg" alt="Registro de auditoría con eventos por día y tabla de antes y después" loading="lazy" /></figure>
+          <figure class="win reveal"><div class="win-bar"><span class="url">/actores?vista=relaciones</span></div><img src="assets/shots/actors-rel.jpg" alt="Relaciones entre actores aliados, proyectos e ideas" loading="lazy" /></figure>
+        </div>
+        <p class="caption col">A la derecha, los actores aliados: financiadores, organizaciones indígenas, Estado y academia, unidos a los proyectos que apoyan y a las ideas donde podrían sumarse.</p>
+      </section>
+
+      <!-- ============ ARQUITECTURA ============ -->
+      <section class="sec" id="arquitectura">
+        <div class="col">
+          <h2 class="h2">Una arquitectura en cinco capas, lista para crecer.</h2>
+          <p class="lead">De los usuarios a la base de datos, cada capa tiene una sola responsabilidad. La base de datos ya prevé la segunda etapa: el presupuesto se amarra a proyectos y actividades sin rehacer nada.</p>
+        </div>
+        <div class="layers col-wide" id="layers">
+          <div class="ly"><b>Usuarios y roles</b><span>Coordinación, técnicos, comunidades, financiadores y un administrador. Permisos por rol, organización, territorio y proyecto.</span></div>
+          <div class="ly"><b>Web y móvil</b><span>Una aplicación web que se instala en el celular, liviana, con borradores locales y reintento de subida cuando vuelve la señal.</span></div>
+          <div class="ly"><b>Módulos</b><span>Banco de ideas, proyectos, indicadores, verificación, reportes, mapa, asistente IA, actores y auditoría.</span></div>
+          <div class="ly"><b>Base de datos centralizada</b><span>Seguridad por fila en la propia base, respaldos diarios y evidencias en almacenamiento de archivos.</span></div>
+          <div class="ly next"><b>Integración financiera</b><span>Segunda etapa: ejecución presupuestaria por proyecto y actividad.</span></div>
+        </div>
+      </section>
+
+      <!-- ============ PLAN ============ -->
+      <section class="sec" id="plan">
+        <div class="col">
+          <h2 class="h2">Tres meses para tener proyectos reales en el sistema.</h2>
+          <p class="lead">Empezamos validando el prototipo con el equipo del CAAAP y terminamos con un piloto de dos o tres proyectos cargados y el equipo capacitado.</p>
+        </div>
+        <div class="gantt col-wide" id="gantt">
+          <div class="g-head"><span></span><span>Mes 1</span><span>Mes 2</span><span>Mes 3</span></div>
+          <div class="g-row"><span>Talleres de validación y prototipo ajustado</span><i style="--s: 0; --e: 3"></i></div>
+          <div class="g-row"><span>Usuarios, roles, territorios y auditoría</span><i style="--s: 1; --e: 5"></i></div>
+          <div class="g-row"><span>Banco de ideas y priorización</span><i style="--s: 2; --e: 6"></i></div>
+          <div class="g-row"><span>Proyectos, marco lógico e indicadores</span><i style="--s: 4; --e: 8"></i></div>
+          <div class="g-row"><span>Avances, evidencias y verificación</span><i style="--s: 5; --e: 9"></i></div>
+          <div class="g-row"><span>Reportes y mapa</span><i style="--s: 8; --e: 11"></i></div>
+          <div class="g-row"><span>Asistente IA</span><i style="--s: 9; --e: 11"></i></div>
+          <div class="g-row hl"><span>Piloto con proyectos reales y capacitación</span><i style="--s: 10; --e: 12"></i></div>
+        </div>
+        <div class="metas col-wide">
+          <h3 class="h3">Cómo sabremos que funciona, al mes 3</h3>
+          <dl>
+            <div><dt>≥ 3</dt><dd>proyectos activos con marco lógico completo</dd></div>
+            <div><dt>≥ 80 %</dt><dd>de los avances registrados con evidencia</dd></div>
+            <div><dt>≤ 7 días</dt><dd>para verificar el 70 % de los avances</dd></div>
+            <div><dt>−50 %</dt><dd>de tiempo para producir un informe de periodo</dd></div>
+          </dl>
+        </div>
+        <div class="risks col-wide">
+          <h3 class="h3">Lo que puede salir mal y cómo lo prevenimos</h3>
+          <ul>
+            <li><b>Poca señal en territorio.</b> Formularios livianos, borradores en el celular y subida automática al reconectar.</li>
+            <li><b>Volver a Excel por costumbre.</b> Registro en pocos pasos, importación desde Excel y capacitación práctica por equipo.</li>
+            <li><b>Privacidad de las comunidades.</b> Cifras agregadas, consentimiento para fotos y visibilidad por evidencia.</li>
+            <li><b>Un alcance demasiado amplio.</b> Prioridades fijas por mes; lo avanzado pasa a la siguiente fase.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="main.js" type="module"></script>
+  </body>
+</html>

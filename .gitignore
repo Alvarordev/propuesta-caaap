@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.claude/
+*.log
+.DS_Store
+# documentos internos de análisis (no se publican)
+revision-nota-conceptual-y-benchmark.md
+requerimientos-y-concepto.md
